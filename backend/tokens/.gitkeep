@@ -1,0 +1,2 @@
+# OAuth tokens are written here as tokens/{OFFICE_PROFILE}.json at runtime.
+# Contents are gitignored - only this placeholder is tracked.

@@ -1,0 +1,19 @@
+# YaroTech AI Cowork - Backend Dependencies
+
+# Web Framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+websockets>=12.0
+
+# Claude Agent SDK (メイン)
+claude-agent-sdk>=0.1.0
+
+# HTTP Client (フォールバック用 & エージェントループ)
+httpx>=0.27.0
+
+# MCP Client (リモートMCPサーバー接続)
+# Phase 4: 標準クライアントOAuth（PKCE + リフレッシュ）を利用するため 1.27+ にピン
+mcp>=1.27,<2
+
+# Environment
+python-dotenv>=1.0.0

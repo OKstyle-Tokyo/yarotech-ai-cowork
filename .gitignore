@@ -1,0 +1,83 @@
+# =====================================================================
+# YaroTech AI Cowork - .gitignore
+# 秘密情報・実データ・環境依存の生成物を確実にコミット対象外にする。
+# =====================================================================
+
+# ----- 環境変数・秘密情報（.env.example のみ追跡する） -----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+credentials.json
+client_secret*.json
+*.local.json
+*.local
+
+# ----- OAuthトークン（実トークン・client_secret を含む） -----
+# ディレクトリ自体ではなく中身を無視する（`dir/` だと配下の .gitkeep を再包含できないため）。
+tokens/*
+backend/tokens/*
+!backend/tokens/.gitkeep
+
+# ----- 実データ・ログ・エクスポート出力（会計データ／会話履歴を含む） -----
+logs/*
+data/*
+exports/*
+backend/logs/*
+backend/data/*
+backend/exports/*
+!backend/logs/.gitkeep
+!backend/data/.gitkeep
+!backend/exports/.gitkeep
+*.log
+*.jsonl
+*.db
+*.sqlite
+*.sqlite3
+
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ----- Node / フロントエンド -----
+node_modules/
+dist/
+build/
+.vite/
+frontend/dist/
+frontend/node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ----- エディタ・IDE -----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ----- Claude Code のローカル設定（個人パスを含む場合がある） -----
+.claude/settings.local.json
+
+# ----- OS -----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ----- 実行ダンプ・作業メモ（公開対象外） -----
+tools_list.txt
+backend/tools_list.txt
