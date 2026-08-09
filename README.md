@@ -144,6 +144,13 @@ venv\Scripts\python test_mcp_beta.py --profile personal
 ブラウザで **http://localhost:5173** を開いてください。
 停止するには `AI-Cowork-Backend` ウィンドウを閉じます。
 
+> ⚠️ **`start.bat` は必ずリポジトリのルート（`start.bat` があるフォルダ）で実行**してください。
+> 別の場所から呼び出すと backend / frontend フォルダが見つからず起動に失敗します。
+>
+> また、C: 以外のドライブ（例: `D:\`）に置いている場合、コマンドプロンプトでの移動は
+> `cd /d D:\任意のパス\yarotech-ai-cowork` のように **`/d` オプションが必要**です
+> （`cd` だけではドライブをまたげません）。
+
 <details>
 <summary>手動で起動する場合</summary>
 

@@ -144,7 +144,7 @@ export default function ChatArea({
         <div style={{ textAlign: 'center', marginTop: 8, fontSize: 10, color: '#334155' }}>
           {disabledNote
             ? <span style={{ color: '#f59e0b' }}>{disabledNote}</span>
-            : 'YaroTech AI Cowork v0.1.0 | Claude Agent SDK + MFクラウド会計 MCP | © 2026'}
+            : 'YaroTech AI Cowork v0.1.1 | Claude Agent SDK + MFクラウド会計 MCP | © 2026'}
         </div>
       </div>
     </>

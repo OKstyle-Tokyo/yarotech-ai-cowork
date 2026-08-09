@@ -313,9 +313,22 @@ usage_tracker = UsageTracker()
 def _build_system_blocks(prompt: str) -> list[dict]:
     """system プロンプトをプロンプトキャッシング対応のブロック配列へ変換。
 
-    最後（唯一）のブロックに cache_control を付与し、リクエスト間でキャッシュヒットさせる。
+    v0.1.1: 先頭に「現在日時」ブロック（キャッシュなし）を置き、本体プロンプトの
+    ブロックに cache_control を付与する。日付は毎日変わるため本体とは別ブロックにし、
+    大きな本体プロンプトのキャッシュを日付変更で無効化させない。
+    また起動時ではなくリクエストごとに現在時刻を再計算するため、サーバーを
+    起動しっぱなしで日付をまたいでも正しい「今日」が伝わる。
     """
-    return [{"type": "text", "text": prompt, "cache_control": {"type": "ephemeral"}}]
+    now = datetime.now().astimezone()
+    today_line = (
+        f"現在の日時は {now.strftime('%Y年%m月%d日')}"
+        f"（{'月火水木金土日'[now.weekday()]}曜日）{now.strftime('%H:%M')} です。"
+        "「今月」「今日」「先月」などの相対的な期間は、この日時を基準に解釈してください。"
+    )
+    return [
+        {"type": "text", "text": today_line},
+        {"type": "text", "text": prompt, "cache_control": {"type": "ephemeral"}},
+    ]
 
 
 def _tools_with_cache(tools: list[dict]) -> list[dict]:
